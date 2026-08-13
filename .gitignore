@@ -1,0 +1,33 @@
+## ── Compilación .NET ────────────────────────────────────────────────────────
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+*.user
+*.suo
+*.userprefs
+project.lock.json
+project.fragment.lock.json
+
+## ── IDE ─────────────────────────────────────────────────────────────────────
+.vs/
+.idea/
+*.swp
+
+## ── Secretos y entorno ──────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+*.pfx
+
+## ── Archivos subidos en tiempo de ejecución ─────────────────────────────────
+src/API/upload/
+!src/API/upload/.gitkeep
+
+## ── Logs y temporales ───────────────────────────────────────────────────────
+*.log
+logs/
+TestResults/

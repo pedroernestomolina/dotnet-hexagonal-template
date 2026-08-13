@@ -1,0 +1,62 @@
+@host = http://localhost:5080
+@token = PEGUE_AQUI_SU_TOKEN_JWT
+
+### Agregar recurso
+POST {{host}}/api/v1/EjemploRecurso/agregar
+Content-Type: application/json
+
+{
+  "codigo": "REC-001",
+  "nombre": "Recurso de prueba",
+  "descripcion": "Creado desde el archivo .http"
+}
+
+### Editar recurso
+POST {{host}}/api/v1/EjemploRecurso/editar
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nombre": "Recurso actualizado",
+  "descripcion": "Descripción actualizada"
+}
+
+### Cambiar estado
+POST {{host}}/api/v1/EjemploRecurso/cambiar-estado
+Content-Type: application/json
+
+{
+  "id": 1,
+  "activo": false
+}
+
+### Obtener por Id
+POST {{host}}/api/v1/EjemploRecurso/obtener
+Content-Type: application/json
+
+{
+  "id": 1
+}
+
+### Listar paginado
+POST {{host}}/api/v1/EjemploRecurso/lista
+Content-Type: application/json
+
+{
+  "pagina": 1,
+  "registrosPorPagina": 10,
+  "textoBusqueda": null,
+  "activo": true,
+  "fechaDesde": null,
+  "fechaHasta": null
+}
+
+### Listar paginado con autorización (si protege el controller con [Authorize])
+POST {{host}}/api/v1/EjemploRecurso/lista
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "pagina": 1,
+  "registrosPorPagina": 10
+}

@@ -1,0 +1,49 @@
+{
+  "inputs": [
+    {
+      "id": "mysql-host",
+      "type": "promptString",
+      "description": "Host de MySQL",
+      "default": "localhost"
+    },
+    {
+      "id": "mysql-port",
+      "type": "promptString",
+      "description": "Puerto de MySQL",
+      "default": "3306"
+    },
+    {
+      "id": "mysql-user",
+      "type": "promptString",
+      "description": "Usuario de MySQL"
+    },
+    {
+      "id": "mysql-password",
+      "type": "promptString",
+      "description": "Clave de MySQL",
+      "password": true
+    },
+    {
+      "id": "mysql-database",
+      "type": "promptString",
+      "description": "Base de datos"
+    }
+  ],
+  "servers": {
+    "mysql": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@benborla29/mcp-server-mysql"],
+      "env": {
+        "MYSQL_HOST": "${input:mysql-host}",
+        "MYSQL_PORT": "${input:mysql-port}",
+        "MYSQL_USER": "${input:mysql-user}",
+        "MYSQL_PASS": "${input:mysql-password}",
+        "MYSQL_DB": "${input:mysql-database}",
+        "ALLOW_INSERT_OPERATION": "false",
+        "ALLOW_UPDATE_OPERATION": "false",
+        "ALLOW_DELETE_OPERATION": "false"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!--
+    Regla de arquitectura: el Dominio NO debe tener dependencias de infraestructura
+    ni de frameworks externos. Solo tipos base de .NET.
+  -->
+
+</Project>

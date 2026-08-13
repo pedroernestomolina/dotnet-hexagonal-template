@@ -1,0 +1,26 @@
+{
+  "$comment": [
+    "Configuración base del servidor MCP de MySQL para este proyecto.",
+    "Permite al agente inspeccionar el esquema real (tablas y columnas) antes de generar SQL para Dapper.",
+    "Las credenciales se toman de variables de entorno: NO escriba valores reales en este archivo.",
+    "Defina MCP_MYSQL_* en su .env o en el entorno del shell antes de abrir el editor.",
+    "Si su cliente MCP no expande variables ${VAR}, copie este archivo a la ubicación",
+    "de configuración de su editor y reemplace los valores manualmente."
+  ],
+  "mcpServers": {
+    "mysql": {
+      "command": "npx",
+      "args": ["-y", "@benborla29/mcp-server-mysql"],
+      "env": {
+        "MYSQL_HOST": "${MCP_MYSQL_HOST}",
+        "MYSQL_PORT": "${MCP_MYSQL_PORT}",
+        "MYSQL_USER": "${MCP_MYSQL_USER}",
+        "MYSQL_PASS": "${MCP_MYSQL_PASS}",
+        "MYSQL_DB": "${MCP_MYSQL_DB}",
+        "ALLOW_INSERT_OPERATION": "false",
+        "ALLOW_UPDATE_OPERATION": "false",
+        "ALLOW_DELETE_OPERATION": "false"
+      }
+    }
+  }
+}

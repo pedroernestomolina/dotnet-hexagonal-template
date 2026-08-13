@@ -1,0 +1,29 @@
+@host = http://localhost:5080
+
+### Emitir evento a todos los clientes conectados al hub
+POST {{host}}/api/v1/Notificacion/emitir
+Content-Type: application/json
+
+{
+  "evento": "RecursoCreado",
+  "mensaje": "Se creó un recurso de prueba"
+}
+
+### Emitir evento solo a un grupo
+POST {{host}}/api/v1/Notificacion/emitir
+Content-Type: application/json
+
+{
+  "evento": "RecursoCreado",
+  "grupo": "supervisores",
+  "mensaje": "Evento dirigido al grupo supervisores"
+}
+
+### Catálogo de códigos de error (contrato para el frontend)
+POST {{host}}/api/v1/Diagnostico/codigos-error
+
+### Ping de la API
+POST {{host}}/api/v1/Diagnostico/ping
+
+### Health check de infraestructura (MySQL)
+GET {{host}}/health

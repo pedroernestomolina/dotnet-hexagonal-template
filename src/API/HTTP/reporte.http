@@ -1,0 +1,22 @@
+@host = http://localhost:5080
+
+### Generar reporte PDF (respuesta JSON con el archivo en Base64)
+POST {{host}}/api/v1/Reporte/ejemplo-pdf
+Content-Type: application/json
+
+{
+  "titulo": "Reporte de recursos activos",
+  "pagina": 1,
+  "registrosPorPagina": 50,
+  "activo": true
+}
+
+### Generar reporte PDF (descarga binaria directa)
+POST {{host}}/api/v1/Reporte/ejemplo-pdf-descarga
+Content-Type: application/json
+
+{
+  "titulo": "Reporte descargable",
+  "pagina": 1,
+  "registrosPorPagina": 50
+}

@@ -1,0 +1,10 @@
+@host = http://localhost:5080
+
+### Solicitar OTP de recuperación de clave
+POST {{host}}/api/v1/Cuenta/recuperar-clave
+Content-Type: application/json
+
+{
+  "correo": "usuario@example.com",
+  "nombreDestinatario": "Usuario de prueba"
+}

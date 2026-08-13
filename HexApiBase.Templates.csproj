@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Proyecto de EMPAQUETADO de la plantilla (no se compila código).
+    Genera un paquete NuGet de tipo Template con todo el contenido de esta carpeta.
+
+    Uso:
+      dotnet pack HexApiBase.Templates.csproj -o ./artifacts
+      dotnet new install ./artifacts/HexApiBase.Templates.1.0.0.nupkg
+
+    Este archivo se excluye del contenido generado por 'dotnet new'
+    mediante la lista "exclude" de .template.config/template.json.
+  -->
+
+  <PropertyGroup>
+    <PackageType>Template</PackageType>
+    <PackageId>HexApiBase.Templates</PackageId>
+    <PackageVersion>1.0.0</PackageVersion>
+    <Title>Plantilla API .NET 8 - Arquitectura Hexagonal</Title>
+    <Authors>Equipo de Desarrollo</Authors>
+    <Description>Plantilla base de API Web .NET 8 con arquitectura hexagonal, Dapper/MySQL, respuestas y errores estandarizados, paginación, JWT, SignalR, Resend, QuestPDF, manejo de imágenes, health checks y MCP.</Description>
+    <PackageTags>dotnet-new;templates;webapi;hexagonal;dapper;mysql</PackageTags>
+    <TargetFramework>net8.0</TargetFramework>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <!-- NU5128: paquete sin lib/ref (esperado en plantillas). NU5110/NU5111: scripts .ps1 de utilidad. -->
+    <NoWarn>$(NoWarn);NU5128;NU5110;NU5111</NoWarn>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <!-- Evita que los .cs de la plantilla se compilen como parte de este proyecto -->
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="**\*"
+             Exclude="**\bin\**;**\obj\**;**\artifacts\**;**\.git\**;**\.vs\**;**\.idea\**;**\*.user;**\*.nupkg;HexApiBase.Templates.csproj;.env" />
+    <Compile Remove="**\*" />
+    <None Remove="**\*" />
+  </ItemGroup>
+
+</Project>

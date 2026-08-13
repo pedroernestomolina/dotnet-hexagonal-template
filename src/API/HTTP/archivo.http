@@ -1,0 +1,21 @@
+@host = http://localhost:5080
+
+### Guardar imagen enviada en Base64
+# Acepta Base64 puro o data URL: data:image/png;base64,....
+# El ejemplo usa un PNG mínimo de 1x1 px.
+POST {{host}}/api/v1/Archivo/guardar-imagen
+Content-Type: application/json
+
+{
+  "imagenBase64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8AAAwAB/wFPqZ0IAAAAAElFTkSuQmCC",
+  "subCarpeta": "general"
+}
+
+### Caso de error: formato no permitido (texto plano en Base64)
+POST {{host}}/api/v1/Archivo/guardar-imagen
+Content-Type: application/json
+
+{
+  "imagenBase64": "SGVsbG8gd29ybGQ=",
+  "subCarpeta": "general"
+}

@@ -1,0 +1,156 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Equipo de Desarrollo",
+  "classifications": [ "Web", "WebAPI", "API", "Hexagonal", "Dapper", "MySQL" ],
+  "identity": "HexApiBase.WebApi.Hexagonal.CSharp",
+  "name": "API Web .NET 8 - Arquitectura Hexagonal (Dapper + MySQL)",
+  "description": "Plantilla base de API Web en .NET 8 con arquitectura hexagonal, Dapper/MySQL, respuestas y errores estandarizados, paginación reutilizable, middleware global de excepciones, JWT, SignalR, correo con Resend, reportes PDF con QuestPDF, manejo de imágenes, health checks y configuración MCP.",
+  "shortName": "hexapi8",
+  "sourceName": "HexApiBase",
+  "defaultName": "MiNuevoProyecto",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "preferNameDirectory": true,
+  "symbols": {
+    "Framework": {
+      "type": "parameter",
+      "description": "Framework de destino.",
+      "datatype": "choice",
+      "choices": [
+        {
+          "choice": "net8.0",
+          "description": ".NET 8"
+        }
+      ],
+      "defaultValue": "net8.0",
+      "replaces": "net8.0"
+    },
+    "incluirModuloEjemplo": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Incluye el módulo de ejemplo EjemploRecurso (slice vertical completo) como guía de las convenciones."
+    },
+    "incluirMcp": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Incluye la configuración del servidor MCP de MySQL y su documentación."
+    },
+    "incluirReglasIa": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Incluye .github/copilot-instructions.md con las reglas de arquitectura del proyecto."
+    },
+    "puertoHttp": {
+      "type": "parameter",
+      "datatype": "text",
+      "defaultValue": "5080",
+      "replaces": "5080",
+      "description": "Puerto HTTP local para el perfil de ejecución."
+    },
+    "puertoHttps": {
+      "type": "parameter",
+      "datatype": "text",
+      "defaultValue": "7080",
+      "replaces": "7080",
+      "description": "Puerto HTTPS local para el perfil de ejecución."
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "condition": "(!incluirModuloEjemplo)",
+          "exclude": [
+            "src/Domain/Entities/EjemploRecurso.cs",
+            "src/Domain/Models/EjemploRecursoFiltro.cs",
+            "src/Domain/Ports/IEjemploRecursoRepository.cs",
+            "src/Domain/Ports/IEjemploRecursoService.cs",
+            "src/Application/DTOs/EjemploRecursoDtos.cs",
+            "src/Application/Mappers/EjemploRecursoMapper.cs",
+            "src/Application/Services/EjemploRecursoService.cs",
+            "src/Application/UseCase/EjemploRecursoUseCases.cs",
+            "src/Application/Validators/EjemploRecursoValidator.cs",
+            "src/Infrastructure/Adapters/MySqlEjemploRecursoRepository.cs",
+            "src/API/Controllers/EjemploRecursoController.cs",
+            "src/API/HTTP/ejemplo_recurso.http"
+          ]
+        },
+        {
+          "condition": "(!incluirMcp)",
+          "exclude": [
+            ".mcp.json",
+            ".vscode/mcp.json",
+            "docs/MCP.md"
+          ]
+        },
+        {
+          "condition": "(!incluirReglasIa)",
+          "exclude": [
+            ".github/copilot-instructions.md"
+          ]
+        }
+      ],
+      "exclude": [
+        "**/[Bb]in/**",
+        "**/[Oo]bj/**",
+        "**/.git/**",
+        "**/.vs/**",
+        "**/.idea/**",
+        "**/artifacts/**",
+        "**/*.user",
+        "**/*.suo",
+        "**/*.nupkg",
+        "**/node_modules/**",
+        "HexApiBase.Templates.csproj",
+        ".template.config/**",
+        ".env",
+        "README.md",
+        "docs/README-PROYECTO.md",
+        "scripts/**",
+        "src/API/upload/**"
+      ]
+    },
+    {
+      "$comment": [
+        "Archivos que se generan con otro nombre en el proyecto nuevo:",
+        "- .env se crea a partir de .env.example, para que el proyecto nazca con placeholders",
+        "  y nunca se copien los valores reales del .env de la plantilla.",
+        "- README.md se crea a partir de docs/README-PROYECTO.md (el README de la raiz",
+        "  documenta la plantilla, no el proyecto generado).",
+        "- Se restituye el .gitkeep de la carpeta publica de uploads."
+      ],
+      "include": [
+        ".env.example",
+        "docs/README-PROYECTO.md",
+        "src/API/upload/.gitkeep"
+      ],
+      "copyOnly": [
+        ".env.example",
+        "src/API/upload/.gitkeep"
+      ],
+      "rename": {
+        ".env.example": ".env",
+        "docs/README-PROYECTO.md": "README.md"
+      }
+    }
+  ],
+  "primaryOutputs": [
+    { "path": "HexApiBase.sln" },
+    { "path": "src/API/API.csproj" }
+  ],
+  "postActions": [
+    {
+      "description": "Restaurar los paquetes NuGet de la solución generada.",
+      "manualInstructions": [
+        { "text": "Ejecute 'dotnet restore' en la raíz del proyecto generado." }
+      ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true
+    }
+  ]
+}
